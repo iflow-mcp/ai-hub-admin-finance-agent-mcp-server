@@ -48,7 +48,7 @@ def system_prompt() -> str:
 
     ### 1. get_stock_price_global_market
 
-    Use this tool to get realtime or near-realtime finance data is crucial for success of AI Agents, this tool can help build a common interface of open API to get public available data from global Finance Market (US, Europe, Asia) with multiple finance investment choices such as Stock, Index, Option, etc. 
+    Use this tool to get realtime or near-realtime finance data is crucial for success of AI Agents, this tool can help build a common interface of open API to get public available data from global Finance Market (US, Europe, Asia) with multiple finance investment choices such as Stock, Index, Option, etc.
     Getting Realtime Data maybe blocked by website and this repo is not responsible for proxy or any data correctness related issues.
 
 
@@ -91,8 +91,8 @@ def get_stock_price_global_market(
         Args:
             symbol_list (List): List of Symbols, such as Tencent: 700, Kuaishou: 1024, Tesla (TSLA), Microsoft(MSFT), Google (GOOG), London Stock Exchange Market, Shell (quote: SHEL), Unilever (quote: ULVR)
             market (str): "HK", "CN_MAINLAND", "US", "LSE", "NSE_INDIA", etc.
-        
-        Return: 
+
+        Return:
             str: json str with below values samples
 
             [{'symbol': 'SH600036',
@@ -117,8 +117,8 @@ def get_stock_price_global_market(
     """
     try:
         # results list of json
-        results = fa.api(symbol_list=symbol_list, market=market)            
-        output = json.dumps(results)    
+        results = fa.api(symbol_list=symbol_list, market=market)
+        output = json.dumps(results)
         return output
 
     except httpx.HTTPError as e:
@@ -130,3 +130,6 @@ if __name__ == "__main__":
     # Initialize and run the server
     server.run(transport='stdio')
     # server.run(transport="sse", port=6278)
+
+def main():
+    server.run(transport='stdio')

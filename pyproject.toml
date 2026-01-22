@@ -1,11 +1,15 @@
 [project]
-name = "finance-agent-mcp-server"
+name = "iflow-mcp_ai-hub-admin-finance-agent-mcp-server"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
-requires-python = ">=3.12"
+requires-python = ">=3.11"
 dependencies = [
     "httpx>=0.28.1",
     "mcp[cli]>=1.9.4",
-    "financeagent>=0.0.1"
+    "financeagent>=0.0.1",
+    "func_timeout>=4.3.5"
 ]
+
+[project.scripts]
+iflow-mcp-ai-hub-admin-finance-agent-mcp-server = "finance_agent_mcp_server.server:main"
